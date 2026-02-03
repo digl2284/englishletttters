@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правила чтения английских букв</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f9ff;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4d8af0, #8a2be2);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .alphabet-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .rules-section {
+            flex: 2;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .section-title {
+            color: #4d8af0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px dashed #f0f9ff;
+            font-size: 1.8rem;
+        }
+        
+        .alphabet-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .letter-card {
+            background: linear-gradient(135deg, #023e8a, #2e5dc5);
+            color: white;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .letter-card.vowel {
+            background: linear-gradient(135deg, #c1121f, #ef476f);
+            color: white;
+        }
+        
+        .letter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .letter-card.active {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 4px white, 0 0 0 8px #669bbc;
+        }
+        
+        .rules-display {
+            background-color: #f9f9ff;
+            border-radius: 15px;
+            padding: 25px;
+            min-height: 300px;
+            margin-bottom: 20px;
+            border-left: 6px solid #4d8af0;
+        }
+        
+        .rule-title {
+            color: #8a2be2;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .rule-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .example-card {
+            background-color: #e6f7ff;
+            padding: 15px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            border-top: 5px solid #4d8af0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .example-image-container {
+            width: 120px;
+            height: 100px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #f8f9fa;
+        }
+        
+        .example-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .example-word {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .example-transcription {
+            color: #8a2be2;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .example-translation {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .pronunciation {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sound-btn {
+            background-color: #4d8af0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .sound-btn:hover {
+            background-color: #3a7ae0;
+            transform: scale(1.05);
+        }
+        
+        .sound-btn-small {
+            background-color: #8a2be2;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .sound-btn-small:hover {
+            background-color: #7a1bd2;
+            transform: scale(1.05);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .instructions {
+            background-color: #fff9e6;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border-left: 5px solid #ffcc00;
+        }
+        
+        .instructions h3 {
+            color: #cc9900;
+            margin-bottom: 10px;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4d8af0;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .sound-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f0f9ff;
+            border-radius: 10px;
+        }
+        
+        .audio-info {
+            background-color: #e6f7ff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-book-open"></i> Правила чтения английских букв</h1>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-content">
+            <section class="alphabet-section">
+                <h2 class="section-title">Английский алфавит</h2>
+                <p>Нажми на букву, чтобы узнать правила её чтения</p>
+    
+                <div class="alphabet-container" id="alphabetContainer">
+                </div>
+            </section>
+            <section class="rules-section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Правила чтения</h2>
+                
+                <div class="rules-display" id="rulesDisplay">
+                    <div class="rule-title">Выберите букву</div>
+                    <p>Нажмите на любую букву английского алфавита в окне слева, чтобы увидеть правила её чтения и примеры.</p>
+                    <p>Гласные буквы выделены красным цветом, согласные - тёмно-синим.</p>
+                    
+                    <div class="audio-info">
+                        <p><i class="fas fa-info-circle"></i> Для использования своих аудиофайлов:</p>
+                        <p>Создайте файлы: <code>audio/letters/A.mp3</code>, <code>audio/sounds/ei.mp3</code> и т.д.</p>
+                    </div>
+                    
+                    <div class="rule-examples">
+                        <div class="example-card">
+                            <div class="example-image-container">
+                                <div class="loading-spinner"></div>
+                            </div>
+                            <div class="example-word">A</div>
+                            <div class="example-transcription">[eɪ]</div>
+                            <div class="example-translation">эй</div>
+                        </div>
+                        <div class="example-card">
+                            <div class="example-image-container">
+                                <div class="loading-spinner"></div>
+                            </div>
+                            <div class="example-word">B</div>
+                            <div class="example-transcription">[biː]</div>
+                            <div class="example-translation">би</div>
+                        </div>
+                        <div class="example-card">
+                            <div class="example-image-container">
+                                <div class="loading-spinner"></div>
+                            </div>
+                            <div class="example-word">C</div>
+                            <div class="example-transcription">[siː]</div>
+                            <div class="example-translation">си</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pronunciation">
+                    <button class="sound-btn" id="soundBtn">
+                        <i class="fas fa-volume-up"></i> Произнести букву
+                    </button>
+                    <span id="currentLetterText"></span>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <footer class="container">
+        <p>Веб-приложение "Правила чтения английских букв" с поддержкой пользовательских аудиофайлов</p>
+        <p>Используйте для обучения и развития навыков чтения</p>
+    </footer>
+
+    <audio id="customAudioPlayer" style="display: none;"></audio>
+
+    <script>
+        const audioBasePath = 'audio/';
+        
+        const letterRules = {
+            'A': {
+                type: 'vowel',
+                name: 'эй',
+                letterAudio: 'letters/A.mp3',
+                sounds: [
+                    {
+                        sound: '[eɪ]',
+                        rule: 'I тип чтения - Открытый слог',
+                        audio: 'sounds/ei.mp3',
+                        examples: [
+                            {
+                                word: 'cake', 
+                                transcription: '[keɪk]', 
+                                translation: 'торт',
+                                image: 'https://i.pinimg.com/originals/b7/4e/d0/b74ed07962cc20e4f2c4054daf8f8491.jpg'
+                            },
+                            {
+                                word: 'table', 
+                                transcription: '[ˈteɪbl]', 
+                                translation: 'стол',
+                                image: 'https://img.freepik.com/premium-vector/kindergarten-room-interior-element-toy-preschool-classroom-nursery-item-learning-study_87946-6785.jpg?semt=ais_hybrid'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[əe]',
+                        rule: 'II тип чтения - Закрытый слог',
+                        audio: 'sounds/ae.mp3',
+                        examples: [
+                            {
+                                word: 'cat', 
+                                transcription: '[kəet]', 
+                                translation: 'кот',
+                                image: 'https://avatars.mds.yandex.net/i?id=d44882ad3da9c1f636a5f0b547e471e910ae38b3-16408146-images-thumbs&n=13'
+                            },
+                            {
+                                word: 'hat', 
+                                transcription: '[həet]', 
+                                translation: 'шляпа',
+                                image: 'https://img.freepik.com/premium-vector/yellow-hat-with-red-ribbon-it_782516-37880.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[a:]',
+                        rule: 'III тип чтения - a + r',
+                        audio: 'sounds/ar.mp3',
+                        examples: [
+                            {
+                                word: 'park', 
+                                transcription: '[pa:k]', 
+                                translation: 'парк',
+                                image: 'https://img.freepik.com/premium-vector/park-with-bench-park-with-view-city_960117-23149.jpg?semt=ais_hybrid&w=740'
+                            },
+                            {
+                                word: 'car', 
+                                transcription: '[ka:]', 
+                                translation: 'машина',
+                                image: 'https://i.pinimg.com/originals/71/ac/b0/71acb05fbcebaaf2b19f66ec2d04c247.png'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[eə]',
+                        rule: 'IV тип чтения - a + r + гл / a + гл + r',
+                        audio: 'sounds/ear.mp3',
+                        examples: [
+                            {
+                                word: 'hare', 
+                                transcription: '[heə]', 
+                                translation: 'заяц',
+                                image: 'https://i.pinimg.com/736x/d2/ff/0f/d2ff0ff01be7df343b6439a63d9c5d53.jpg'
+                            },
+                            {
+                                word: 'square', 
+                                transcription: '[skweə]', 
+                                translation: 'площадь',
+                                image: 'https://avatars.mds.yandex.net/get-shedevrum/14535346/img_d09129770f0311f0a03daadf587ec81e/orig'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'B': {
+                type: 'consonant',
+                name: 'би',
+                letterAudio: 'letters/B.mp3',
+                sounds: [
+                    {
+                        sound: '[b]',
+                        rule: 'читается как "б"',
+                        audio: 'sounds/b.mp3',
+                        examples: [
+                            {
+                                word: 'ball', 
+                                transcription: '[bɔːl]', 
+                                translation: 'мяч',
+                                image: 'https://i.pinimg.com/736x/a2/2e/58/a22e58630944def57fd89febf48ab14e.jpg'
+                            },
+                            {
+                                word: 'book', 
+                                transcription: '[bʊk]', 
+                                translation: 'книга',
+                                image: 'https://i.pinimg.com/736x/7d/a6/b2/7da6b2415d13aff52328022a57ec8d95.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'C': {
+                type: 'consonant',
+                name: 'си',
+                letterAudio: 'letters/C.mp3',
+                sounds: [
+                    {
+                        sound: '[s]',
+                        rule: 'Перед гласными e, i, y',
+                        audio: 'sounds/s.mp3',
+                        examples: [
+                            {
+                                word: 'city', 
+                                transcription: '[ˈsɪti]', 
+                                translation: 'город',
+                                image: 'https://i.pinimg.com/1200x/ef/86/92/ef8692d9b23ec6a1b2b92326afb84a7b.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[k]',
+                        rule: 'В остальных случаях',
+                        audio: 'sounds/k.mp3',
+                        examples: [
+                            {
+                                word: 'cat', 
+                                transcription: '[kæt]', 
+                                translation: 'кот',
+                                image: 'https://avatars.mds.yandex.net/i?id=d44882ad3da9c1f636a5f0b547e471e910ae38b3-16408146-images-thumbs&n=13'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'D': {
+                type: 'consonant',
+                name: 'ди',
+                letterAudio: 'letters/D.mp3',
+                sounds: [
+                    { 
+                        sound: '[d]',
+                        rule: 'читается как "д"',
+                        audio: 'sounds/d.mp3',
+                        examples: [
+                            {
+                                word: 'dolphin', 
+                                transcription: '[ˈdɒlfɪn]', 
+                                translation: 'дельфин',
+                                image: 'https://i.pinimg.com/736x/0f/2b/99/0f2b99970062ef98452001c9632e3c09.jpg'
+                            },
+                            {
+                                word: 'dog', 
+                                transcription: '[dɒg]', 
+                                translation: 'собака',
+                                image: 'https://i.pinimg.com/736x/33/88/97/33889702ed09e02a2ea377b078ddaae4.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'E': {
+                type: 'vowel',
+                name: 'и',
+                letterAudio: 'letters/E.mp3',
+                sounds: [
+                    {
+                        sound: '[iː]',
+                        rule: 'I тип чтения - Открытый слог',
+                        audio: 'sounds/i_long.mp3',
+                        examples: [
+                            {
+                                word: 'evening', 
+                                transcription: '[ˈiːvnɪŋ]', 
+                                translation: 'вечер',
+                                image: 'https://i.pinimg.com/736x/b5/7f/d1/b57fd18faed18080dc4a315cde9a393a.jpg'
+                            },
+                            {
+                                word: 'Pete', 
+                                transcription: '[piːt]', 
+                                translation: 'Пит (имя)',
+                                image: 'https://i.pinimg.com/736x/f6/d3/df/f6d3df08aaa71d4228d7650aee68c421.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[e]',
+                        rule: 'II тип чтения - Закрытый слог',
+                        audio: 'sounds/e.mp3',
+                        examples: [
+                            {
+                                word: 'pen', 
+                                transcription: '[pen]', 
+                                translation: 'ручка',
+                                image: 'https://i.pinimg.com/736x/a1/0c/25/a10c25c7c2ad892e21c4998becc0301d.jpg'
+                            },
+                            {
+                                word: 'bed', 
+                                transcription: '[bed]', 
+                                translation: 'кровать',
+                                image: 'https://i.pinimg.com/736x/2b/7f/76/2b7f768db24d3bd3b7b33beca59decfe.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ɜ:]',
+                        rule: 'III тип чтения - e + r',
+                        audio: 'sounds/er.mp3',
+                        examples: [
+                            {
+                                word: 'Bert', 
+                                transcription: '[bɜ:t]', 
+                                translation: 'Бёрт (имя)',
+                                image: 'https://i.pinimg.com/736x/e7/fc/38/e7fc38bf3706e5dca9509e51e93c8abb.jpg'
+                            },
+                            {
+                                word: 'herd', 
+                                transcription: '[hɜ:d]', 
+                                translation: 'стадо',
+                                image: 'https://i.pinimg.com/736x/55/fd/fa/55fdfa1cfb15a2cd909f136d2e2d679a.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ɪə]',
+                        rule: 'IV тип чтения - e + r + гл / e + гл + r',
+                        audio: 'sounds/ear2.mp3',
+                        examples: [
+                            {
+                                word: 'here', 
+                                transcription: '[hɪə]', 
+                                translation: 'здесь',
+                                image: 'https://i.pinimg.com/736x/47/db/d0/47dbd0df8a15faf961e28bed2b2558d0.jpg'
+                            },
+                            {
+                                word: 'ear', 
+                                transcription: '[ɪə]', 
+                                translation: 'ухо',
+                                image: 'https://i.pinimg.com/736x/cc/22/52/cc2252fd83e01d8c00b5f89cdae68a28.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'F': {
+                type: 'consonant',
+                name: 'эф',
+                letterAudio: 'letters/F.mp3',
+                sounds: [
+                    {
+                        sound: '[f]',
+                        rule: 'читается как "ф"',
+                        audio: 'sounds/f.mp3',
+                        examples: [
+                            {
+                                word: 'flag', 
+                                transcription: '[flæg]', 
+                                translation: 'флаг',
+                                image: 'https://i.pinimg.com/736x/2e/26/0c/2e260c9da1ce3fa333b9e0e9dccd8e84.jpg'
+                            },
+                            {
+                                word: 'frog', 
+                                transcription: '[frɒg]', 
+                                translation: 'лягушка',
+                                image: 'https://i.pinimg.com/736x/d2/c6/d6/d2c6d65404867ada96281107bf1134b8.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'G': {
+                type: 'consonant',
+                name: 'джи',
+                letterAudio: 'letters/G.mp3',
+                sounds: [
+                    { 
+                        sound: '[g]',
+                        rule: 'перед гласными a, o, u',
+                        audio: 'sounds/g.mp3',
+                        examples: [
+                            {
+                                word: 'guide', 
+                                transcription: '[gaɪd]', 
+                                translation: 'экскурсовод',
+                                image: 'https://i.pinimg.com/736x/73/de/71/73de71831d953a8087c13a357e067c47.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ʤ]',
+                        rule: 'перед гласными e, i, y',
+                        audio: 'sounds/dj.mp3',
+                        examples: [
+                            {
+                                word: 'giraffe', 
+                                transcription: '[ʤɪˈrɑːf]', 
+                                translation: 'жираф',
+                                image: 'https://i.pinimg.com/736x/ba/d0/91/bad091f3f98e040d0e9c7cc8790772ec.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'H': {
+                type: 'consonant',
+                name: 'эйч',
+                letterAudio: 'letters/H.mp3',
+                sounds: [
+                    {
+                        sound: '[h]',
+                        rule: 'читается как "х"',
+                        audio: 'sounds/h.mp3',
+                        examples: [
+                            {
+                                word: 'horse', 
+                                transcription: '[hɔːs]', 
+                                translation: 'конь',
+                                image: 'https://i.pinimg.com/736x/69/f6/56/69f656c5c8e39c02f634c14f4ba875a2.jpg'
+                            },
+                            {
+                                word: 'hat', 
+                                transcription: '[hæt]', 
+                                translation: 'шляпа',
+                                image: 'https://i.pinimg.com/736x/e4/4d/1c/e44d1c11da783a1fdc72a220c9adc20f.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'I': {
+                type: 'vowel',
+                name: 'ай',
+                letterAudio: 'letters/I.mp3',
+                sounds: [
+                    {
+                        sound: '[aɪ]',
+                        rule: 'I тип чтения - Открытый слог',
+                        audio: 'sounds/ai.mp3',
+                        examples: [
+                            {
+                                word: 'like', 
+                                transcription: '[laɪk]', 
+                                translation: 'нравиться',
+                                image: 'https://i.pinimg.com/736x/cb/52/fb/cb52fb5651958f1977983690c5c17a2c.jpg'
+                            },
+                            {
+                                word: 'time', 
+                                transcription: '[taɪm]', 
+                                translation: 'время',
+                                image: 'https://i.pinimg.com/736x/a1/89/6d/a1896d2bf7c4960dff45811d1bf6f7a7.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ɪ]',
+                        rule: 'II тип чтения - Закрытый слог',
+                        audio: 'sounds/i_short.mp3',
+                        examples: [
+                            {
+                                word: 'milk', 
+                                transcription: '[mɪlk]', 
+                                translation: 'молоко',
+                                image: 'https://i.pinimg.com/1200x/5f/1c/36/5f1c361ba6d6f6cd6e2c5b01e937ed52.jpg'
+                            },
+                            {
+                                word: 'ship', 
+                                transcription: '[ʃɪp]', 
+                                translation: 'корабль',
+                                image: 'https://i.pinimg.com/736x/19/52/ea/1952ea9f06327c080b3350fdc29a9f9a.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ɜ:]',
+                        rule: 'III тип чтения - i + r',
+                        audio: 'sounds/er2.mp3',
+                        examples: [
+                            {
+                                word: 'bird', 
+                                transcription: '[bɜ:d]', 
+                                translation: 'птица',
+                                image: 'https://i.pinimg.com/736x/ef/03/75/ef037532aff4402ec6a2514cfd99697a.jpg'
+                            },
+                            {
+                                word: 'girl', 
+                                transcription: '[gɜ:l]', 
+                                translation: 'девочка',
+                                image: 'https://i.pinimg.com/1200x/4a/ca/b7/4acab79ca1bb3e06fde962ee233ebd22.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[aɪə]',
+                        rule: 'IV тип чтения - i + r + гл / i + гл + r',
+                        audio: 'sounds/aie.mp3',
+                        examples: [
+                            {
+                                word: 'fire', 
+                                transcription: '[ˈfaɪə]', 
+                                translation: 'огонь',
+                                image: 'https://i.pinimg.com/736x/2a/86/33/2a8633caa4a9500791a5b4a161b4a5d7.jpg'
+                            },
+                            {
+                                word: 'mire', 
+                                transcription: '[maɪə]', 
+                                translation: 'болото',
+                                image: 'https://i.pinimg.com/736x/88/3f/0b/883f0b18101f55804fe6ec48db67ca37.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'J': {
+                type: 'consonant',
+                name: 'джей',
+                letterAudio: 'letters/J.mp3',
+                sounds: [
+                    {
+                        sound: '[ʤ]',
+                        rule: 'читается как "дж"',
+                        audio: 'sounds/dj2.mp3',
+                        examples: [
+                            {
+                                word: 'jam', 
+                                transcription: '[ʤæm]', 
+                                translation: 'варенье',
+                                image: 'https://i.pinimg.com/1200x/1a/04/ff/1a04ffbc9aef47f40d52c13afb7b07c3.jpg'
+                            },
+                            {
+                                word: 'jellyfish', 
+                                transcription: '[ˈʤelɪfɪʃ]', 
+                                translation: 'медуза',
+                                image: 'https://i.pinimg.com/736x/fe/30/f1/fe30f1b62c05dec24604e052a4be42da.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'K': {
+                type: 'consonant',
+                name: 'кей',
+                letterAudio: 'letters/K.mp3',
+                sounds: [
+                    {
+                        sound: '[k]',
+                        rule: 'читается как "к"',
+                        audio: 'sounds/k2.mp3',
+                        examples: [
+                            {
+                                word: 'kite', 
+                                transcription: '[kaɪt]', 
+                                translation: 'воздушный змей',
+                                image: 'https://i.pinimg.com/736x/6a/35/91/6a3591a67cc30ded377871b39565a6a6.jpg'
+                            },
+                            {
+                                word: 'kitchen', 
+                                transcription: '[ˈkɪʧɪn]', 
+                                translation: 'кухня',
+                                image: 'https://avatars.mds.yandex.net/i?id=0b6e8c13252b55c5f12b76dc6a109696_l-11908484-images-thumbs&n=13'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'L': {
+                type: 'consonant',
+                name: 'эл',
+                letterAudio: 'letters/L.mp3',
+                sounds: [
+                    {
+                        sound: '[l]',
+                        rule: 'читается как "л"',
+                        audio: 'sounds/l.mp3',
+                        examples: [
+                            {
+                                word: 'lemon', 
+                                transcription: '[ˈlemən]', 
+                                translation: 'лимон',
+                                image: 'https://i.pinimg.com/736x/54/e6/d7/54e6d775f054659dd5c29978960370d3.jpg'
+                            },
+                            {
+                                word: 'lion', 
+                                transcription: '[ˈlaɪən]', 
+                                translation: 'лев',
+                                image: 'https://i.pinimg.com/736x/44/f5/33/44f533b5980dd5027c6361b1c3059c59.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'M': {
+                type: 'consonant',
+                name: 'эм',
+                letterAudio: 'letters/M.mp3',
+                sounds: [
+                    {
+                        sound: '[m]',
+                        rule: 'читается как "м"',
+                        audio: 'sounds/m.mp3',
+                        examples: [
+                            {
+                                word: 'melon', 
+                                transcription: '[ˈmelən]', 
+                                translation: 'дыня',
+                                image: 'https://i.pinimg.com/1200x/df/fc/82/dffc8257f17af72faac52b92496e45ae.jpg'
+                            },
+                            {
+                                word: 'moon', 
+                                transcription: '[muːn]', 
+                                translation: 'луна',
+                                image: 'https://i.pinimg.com/736x/bb/63/c5/bb63c5fcf1066e2cb2d3597c50b737c8.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'N': {
+                type: 'consonant',
+                name: 'эн',
+                letterAudio: 'letters/N.mp3',
+                sounds: [
+                    {
+                        sound: '[n]',
+                        rule: 'читается как "н"',
+                        audio: 'sounds/n.mp3',
+                        examples: [
+                            {
+                                word: 'nest', 
+                                transcription: '[nest]', 
+                                translation: 'гнездо',
+                                image: 'https://i.pinimg.com/736x/26/9d/6e/269d6e33bbca90024870003b001bd150.jpg'
+                            },
+                            {
+                                word: 'nine', 
+                                transcription: '[naɪn]', 
+                                translation: 'девять',
+                                image: 'https://i.pinimg.com/736x/fb/28/60/fb28600bc4d7fa6a177af0eb5a8b3430.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'O': {
+                type: 'vowel',
+                name: 'оу',
+                letterAudio: 'letters/O.mp3',
+                sounds: [
+                    {
+                        sound: '[əʊ]',
+                        rule: 'I тип чтения - Открытый слог',
+                        audio: 'sounds/ou.mp3',
+                        examples: [
+                            {
+                                word: 'notebook', 
+                                transcription: '[ˈnəʊtbʊk]', 
+                                translation: 'записная книжка',
+                                image: 'https://i.pinimg.com/1200x/f5/b6/11/f5b611cb7aa711c978f4d61babcf7a66.jpg'
+                            },
+                            {
+                                word: 'rope', 
+                                transcription: '[rəʊp]', 
+                                translation: 'веревка',
+                                image: 'https://i.pinimg.com/736x/48/e2/4a/48e24a8fc38df6d80b086173b3cb490d.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ɒ]',
+                        rule: 'II тип чтения - Закрытый слог',
+                        audio: 'sounds/o_short.mp3',
+                        examples: [
+                            {
+                                word: 'drop', 
+                                transcription: '[drɒp]', 
+                                translation: 'капля',
+                                image: 'https://i.pinimg.com/1200x/04/b7/cc/04b7cc5c8c96ccf233e283826214a76f.jpg'
+                            },
+                            {
+                                word: 'fox', 
+                                transcription: '[fɒks]', 
+                                translation: 'лиса',
+                                image: 'https://i.pinimg.com/736x/fa/87/ba/fa87baf233753548137ee6a0deba3ca0.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ɔ:]',
+                        rule: 'III тип чтения - o + r',
+                        audio: 'sounds/or.mp3',
+                        examples: [
+                            {
+                                word: 'corn', 
+                                transcription: '[kɔːn]', 
+                                translation: 'кукуруза',
+                                image: 'https://i.pinimg.com/736x/a9/c0/b1/a9c0b11cd4aceddada1305ec5cf63079.jpg'
+                            },
+                            {
+                                word: 'port', 
+                                transcription: '[pɔ:t]', 
+                                translation: 'порт',
+                                image: 'https://i.pinimg.com/1200x/c6/aa/b5/c6aab540926ec6566d7914dbe8d97c67.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ɔː]',
+                        rule: 'IV тип чтения - o + r + гл / o + гл + r',
+                        audio: 'sounds/or2.mp3',
+                        examples: [
+                            {
+                                word: 'door', 
+                                transcription: '[dɔː]', 
+                                translation: 'дверь',
+                                image: 'https://i.pinimg.com/1200x/ab/eb/85/abeb85780dfb5633bcad97402840b667.jpg'
+                            },
+                            {
+                                word: 'store', 
+                                transcription: '[stɔː]', 
+                                translation: 'магазин',
+                                image: 'https://i.pinimg.com/736x/3d/7e/df/3d7edf014d791b3ee9922c27075ef2bb.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'P': {
+                type: 'consonant',
+                name: 'пи',
+                letterAudio: 'letters/P.mp3',
+                sounds: [
+                    { 
+                        sound: '[p]',
+                        rule: 'читается как "п"',
+                        audio: 'sounds/p.mp3',
+                        examples: [
+                            {
+                                word: 'post', 
+                                transcription: '[pəʊst]', 
+                                translation: 'почта',
+                                image: 'https://i.pinimg.com/1200x/38/33/9c/38339c17d5c2cbf55c2c544d4884d191.jpg'
+                            },
+                            {
+                                word: 'pencil', 
+                                transcription: '[ˈpensl]', 
+                                translation: 'карандаш',
+                                image: 'https://i.pinimg.com/736x/2f/c3/b8/2fc3b8f1f4b8d21c9c976298c6202362.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'Q': {
+                type: 'consonant',
+                name: 'кью',
+                letterAudio: 'letters/Q.mp3',
+                sounds: [
+                    {
+                        sound: '[kw]',
+                        rule: 'читается как "кв"',
+                        audio: 'sounds/kw.mp3',
+                        examples: [
+                            {
+                                word: 'queen', 
+                                transcription: '[kwiːn]', 
+                                translation: 'королева',
+                                image: 'https://i.pinimg.com/736x/49/fe/a3/49fea3cc853b1e04cf0f841e2579aca3.jpg'
+                            },
+                            {
+                                word: 'quarter', 
+                                transcription: '[ˈkwɔːtə]', 
+                                translation: 'четверть',
+                                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Fraction1.4.svg/2048px-Fraction1.4.svg.png'
+                            }                           
+                        ]
+                    }
+                ]
+            },
+            'R': {
+                type: 'consonant',
+                name: 'а',
+                letterAudio: 'letters/R.mp3',
+                sounds: [
+                    {
+                        sound: '[r]',
+                        rule: 'читается как "а"',
+                        audio: 'sounds/r.mp3',
+                        examples: [
+                            {
+                                word: 'rose', 
+                                transcription: '[rəʊz]', 
+                                translation: 'роза',
+                                image: 'https://i.pinimg.com/736x/de/2e/32/de2e32da1ca2eed1ce61afd9e86056d3.jpg'
+                            },
+                            {
+                                word: 'rabbit', 
+                                transcription: '[ˈræbɪt]', 
+                                translation: 'кролик',
+                                image: 'https://i.pinimg.com/1200x/e5/4e/ed/e54eed8533645c3546e56b6a3168935c.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'S': {
+                type: 'consonant',
+                name: 'эс',
+                letterAudio: 'letters/S.mp3',
+                sounds: [
+                    {
+                        sound: '[s]',
+                        rule: 'читается как "с"',
+                        audio: 'sounds/s2.mp3',
+                        examples: [
+                            {
+                                word: 'snake', 
+                                transcription: '[sneɪk]', 
+                                translation: 'змея',
+                                image: 'https://i.pinimg.com/1200x/51/02/5d/51025d14b116c4c0c70a7d9bf0f62801.jpg'
+                            },
+                            {
+                                word: 'seven', 
+                                transcription: '[ˈsevən]', 
+                                translation: 'семь',
+                                image: 'https://i.pinimg.com/1200x/49/68/77/4968770b99f1281b20e697fdeb28c138.jpg'
+                            }
+                        ]
+                    },
+                    { 
+                        sound: '[z]',
+                        rule: 'Между гласными, читается как "з"',
+                        audio: 'sounds/z.mp3',
+                        examples: [
+                            {
+                                word: 'nose', 
+                                transcription: '[nəʊz]', 
+                                translation: 'нос',
+                                image: 'https://i.pinimg.com/736x/1a/3c/d9/1a3cd994b5d87fb774a41af2b7fb2fc0.jpg'
+                            },
+                            {
+                                word: 'cheese',
+                                transcription:'[ʧiːz]',
+                                translation:'сыр',
+                                image: 'https://i.pinimg.com/736x/67/e1/95/67e195cb0acecc53f16318f5c3bcee19.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'T': {
+                type: 'consonant',
+                name: 'ти',
+                letterAudio: 'letters/T.mp3',
+                sounds: [
+                    {
+                        sound: '[t]',
+                        rule: 'читается как "т"',
+                        audio: 'sounds/t.mp3',
+                        examples: [
+                            {
+                                word: 'toy', 
+                                transcription: '[tɔɪ]', 
+                                translation: 'игрушка',
+                                image: 'https://i.pinimg.com/736x/ee/2a/2e/ee2a2e0afaf9cb5a4b7b94c112f0d700.jpg'
+                            },
+                            {
+                                word: 'trap', 
+                                transcription: '[træp]', 
+                                translation: 'капкан',
+                                image: 'https://i.pinimg.com/736x/35/08/aa/3508aa11605ff198ca44c5b9f98aa163.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'U': {
+                type: 'vowel',
+                name: 'ю',
+                letterAudio: 'letters/U.mp3',
+                sounds: [
+                    {
+                        sound: '[juː]',
+                        rule: 'I тип чтения - Открытый слог',
+                        audio: 'sounds/yu.mp3',
+                        examples: [
+                            {
+                                word: 'cube', 
+                                transcription: '[kjuːb]', 
+                                translation: 'куб',
+                                image: 'https://i.pinimg.com/736x/c7/fd/ae/c7fdae7374de19432c97f4e9e31aba1e.jpg'
+                            },
+                            {
+                                word: 'music', 
+                                transcription: '[ˈmjuːzɪk]', 
+                                translation: 'музыка',
+                                image: 'https://i.pinimg.com/736x/dc/97/4b/dc974bf993899582e173d57ba88e21b8.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ʌ]',
+                        rule: 'II тип чтения - Закрытый слог',
+                        audio: 'sounds/u_short.mp3',
+                        examples: [
+                            {
+                                word: 'sun', 
+                                transcription: '[sʌn]', 
+                                translation: 'солнце',
+                                image: 'https://i.pinimg.com/1200x/c8/6f/54/c86f54f84010ba7be3a1a1ac929bc1a1.jpg'
+                            },
+                            {
+                                word: 'bus', 
+                                transcription: '[bʌs]', 
+                                translation: 'автобус',
+                                image: 'https://i.pinimg.com/736x/6d/70/20/6d702002661df21e7ffc42d836d59445.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ɜ:]',
+                        rule: 'III тип чтения - u + r',
+                        audio: 'sounds/ur.mp3',
+                        examples: [
+                            {
+                                word: 'nurse', 
+                                transcription: '[nɜ:s]', 
+                                translation: 'медсестра',
+                                image: 'https://i.pinimg.com/1200x/48/8c/14/488c146b5e7cabf0fbc7f986e683af15.jpg'
+                            },
+                            {
+                                word: 'church', 
+                                transcription: '[ʧɜːʧ]', 
+                                translation: 'церковь',
+                                image: 'https://i.pinimg.com/1200x/9f/8b/19/9f8b1926c9ec736ec205fb0d0b0bd1e2.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[(j)uə]',
+                        rule: 'IV тип чтения - u + r + гл / u + гл + r',
+                        audio: 'sounds/ure.mp3',
+                        examples: [
+                            {
+                                word: 'cure', 
+                                transcription: '[kjʊə]', 
+                                translation: 'лекарство',
+                                image: 'https://i.pinimg.com/1200x/31/12/8c/31128ca8f97f587d257bbe0ac3ff677d.jpg'
+                            },
+                            {
+                                word: 'furious', 
+                                transcription: '[ˈfjʊərɪəs]', 
+                                translation: 'яростный',
+                                image: 'https://i.pinimg.com/736x/c1/ab/b4/c1abb4ea386c239b3f4c683f04530fe5.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'V': {
+                type: 'consonant',
+                name: 'ви',
+                letterAudio: 'letters/V.mp3',
+                sounds: [
+                    {
+                        sound: '[v]',
+                        rule: 'читается как "в"',
+                        audio: 'sounds/v.mp3',
+                        examples: [
+                            {
+                                word: 'vest', 
+                                transcription: '[vest]', 
+                                translation: 'жилет',
+                                image: 'https://i.pinimg.com/736x/83/a2/a3/83a2a3e0ea3092752224f1c725fc19b4.jpg'
+                            },
+                            {
+                                word: 'violet', 
+                                transcription: '[ˈvaɪəlɪt]', 
+                                translation: 'фиолетовый',
+                                image: 'https://i.pinimg.com/736x/83/11/99/83119984b18c0dd059c6beee2d763c4c.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'W': {
+                type: 'consonant',
+                name: 'дабл-ю',
+                letterAudio: 'letters/W.mp3',
+                sounds: [
+                    { 
+                        sound: '[w]',
+                        rule: 'читается как "в"',
+                        audio: 'sounds/w.mp3',
+                        examples: [
+                            {
+                                word: 'window', 
+                                transcription: '[ˈwɪndəʊ]', 
+                                translation: 'окно',
+                                image: 'https://i.pinimg.com/736x/54/73/2d/54732d2922b4830041b72ccbd4409863.jpg'
+                            },
+                            {
+                                word: 'witch', 
+                                transcription: '[wɪʧ]', 
+                                translation: 'ведьма',
+                                image: 'https://i.pinimg.com/736x/07/a8/66/07a8667720a21d9b50720bdeda6d2303.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'X': {
+                type: 'consonant',
+                name: 'экс',
+                letterAudio: 'letters/X.mp3',
+                sounds: [
+                    { 
+                        sound: '[ks]',
+                        rule: 'читается как "кс"',
+                        audio: 'sounds/ks.mp3',
+                        examples: [
+                            {
+                                word: 'box', 
+                                transcription: '[bɒks]', 
+                                translation: 'коробка',
+                                image: 'https://i.pinimg.com/736x/5e/d5/77/5ed577e72936c68dfcd704434a97b417.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[gz]',
+                        rule: 'Между гласными',
+                        audio: 'sounds/gz.mp3',
+                        examples: [
+                            {
+                                word: 'exam', 
+                                transcription: '[ɪɡˈzæm]', 
+                                translation: 'экзамен',
+                                image: 'https://i.pinimg.com/736x/e2/d7/00/e2d700d33e7862ecc96687461501d20c.jpg'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'Y': {
+                type: 'vowel',
+                name: 'уай',
+                letterAudio: 'letters/Y.mp3',
+                sounds: [
+                    {
+                        sound: '[aɪ]',
+                        rule: 'I тип чтения - Открытый слог',
+                        audio: 'sounds/ai2.mp3',
+                        examples: [
+                            {
+                                word: 'sky', 
+                                transcription: '[skaɪ]', 
+                                translation: 'небо',
+                                image: 'https://i.pinimg.com/736x/4c/d9/3e/4cd93e093feb3ea605f232a49b5116fb.jpg'
+                            },
+                            {
+                                word: 'fly', 
+                                transcription: '[flaɪ]', 
+                                translation: 'летать',
+                                image: 'https://i.pinimg.com/736x/92/bf/49/92bf499bb077dd77d4f8d135744ff5db.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ɪ]',
+                        rule: 'II тип чтения - Закрытый слог',
+                        audio: 'sounds/i_short2.mp3',
+                        examples: [
+                            {
+                                word: 'system', 
+                                transcription: '[ˈsɪstəm]', 
+                                translation: 'система',
+                                image: 'https://i.pinimg.com/736x/0e/45/65/0e4565637042e2f8b47c9983515ae0b5.jpg'
+                            },
+                            {
+                                word: 'gym', 
+                                transcription: '[dʒɪm]', 
+                                translation: 'спортзал',
+                                image: 'https://i.pinimg.com/1200x/1a/7d/8f/1a7d8f80be6ec08ae77f78f393f82ec6.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[ɜ:]',
+                        rule: 'III тип чтения - y + r',
+                        audio: 'sounds/yr.mp3',
+                        examples: [
+                            {
+                                word: 'myrtle', 
+                                transcription: '[ˈmɜːtl]', 
+                                translation: 'мирт',
+                                image: 'https://i.pinimg.com/736x/a0/b4/87/a0b4877337b53a638e509536d4c15e73.jpg'
+                            }
+                        ]
+                    },
+                    {
+                        sound: '[aɪə]',
+                        rule: 'IV тип чтения - y + r + гл / y + гл + r',
+                        audio: 'sounds/aie2.mp3',
+                        examples: [
+                            {
+                                word: 'lyre', 
+                                transcription: '[laɪə]', 
+                                translation: 'лира',
+                                image: 'https://png.pngtree.com/png-clipart/20230916/original/pngtree-tire-with-an-orange-cartoon-face-clipart-vector-png-image_12251409.png'
+                            },
+                            {
+                                word: 'tyre', 
+                                transcription: '[ˈtaɪə]', 
+                                translation: 'шина',
+                                image: 'https://avatars.mds.yandex.net/i?id=68273110c0e2a97f1803a927a5453943_l-5173517-images-thumbs&n=13'
+                            }
+                        ]
+                    }
+                ]
+            },
+            'Z': {
+                type: 'consonant',
+                name: 'зед',
+                letterAudio: 'letters/Z.mp3',
+                sounds: [
+                    {
+                        sound: '[z]',
+                        rule: 'читается как "з"',
+                        audio: 'sounds/z2.mp3',
+                        examples: [
+                            {
+                                word: 'zoo', 
+                                transcription: '[zu:]', 
+                                translation: 'зоопарк',
+                                image: 'https://i.pinimg.com/736x/75/4e/2b/754e2bfb7a106de305c7137a32b076ae.jpg'
+                            },
+                            {
+                                word: 'zebra', 
+                                transcription: '[ˈziːbrə]', 
+                                translation: 'зебра',
+                                image: 'https://i.pinimg.com/736x/28/aa/a8/28aaa86727efeb2607a5a61af6c3e027.jpg'
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        const vowels = ['A', 'E', 'I', 'O', 'U', 'Y'];
+        
+        let currentLetter = 'A';
+        
+        const audioFileCache = new Map();
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            renderAlphabet();
+            await showLetterRules('A');
+            setupEventListeners();
+            
+            document.querySelector('.letter-card[data-letter="A"]').classList.add('active');
+        });
+        
+        function renderAlphabet() {
+            const alphabetContainer = document.getElementById('alphabetContainer');
+            alphabetContainer.innerHTML = '';
+            
+            for (let i = 65; i <= 90; i++) {
+                const letter = String.fromCharCode(i);
+                const isVowel = vowels.includes(letter);
+                const letterCard = document.createElement('div');
+                letterCard.className = `letter-card ${isVowel ? 'vowel' : ''}`;
+                letterCard.textContent = letter;
+                letterCard.dataset.letter = letter;
+                
+                alphabetContainer.appendChild(letterCard);
+            }
+            
+            document.querySelectorAll('.letter-card').forEach(card => {
+                card.addEventListener('click', async function() {
+                    const letter = this.dataset.letter;
+                    
+                    document.querySelectorAll('.letter-card').forEach(c => {
+                        c.classList.remove('active');
+                    });
+                    
+                    this.classList.add('active');
+                    
+                    await showLetterRules(letter);
+                    currentLetter = letter;
+                });
+            });
+        }
+        
+        async function checkAudioFileExists(audioPath) {
+            if (!audioPath) {
+                return false;
+            }
+            
+            if (audioFileCache.has(audioPath)) {
+                return audioFileCache.get(audioPath);
+            }
+            
+            const fullPath = audioBasePath + audioPath;
+            
+            try {
+                const response = await fetch(fullPath, { method: 'HEAD' });
+                const exists = response.ok;
+                
+                audioFileCache.set(audioPath, exists);
+                
+                return exists;
+            } catch (error) {
+                audioFileCache.set(audioPath, false);
+                return false;
+            }
+        }
+        
+        async function playCustomAudio(audioPath) {
+            if (!audioPath) {
+                return;
+            }
+            
+            const fullPath = audioBasePath + audioPath;
+            const audioPlayer = document.getElementById('customAudioPlayer');
+            
+            try {
+                audioPlayer.src = '';
+                
+                audioPlayer.src = fullPath;
+                
+                await new Promise((resolve) => {
+                    audioPlayer.onloadedmetadata = resolve;
+                    setTimeout(resolve, 500);
+                });
+                
+                await audioPlayer.play();
+                
+            } catch (error) {
+                console.log('Аудиофайл не найден или не может быть воспроизведен:', fullPath);
+            }
+        }
+        
+        async function showLetterRules(letter) {
+            const rulesDisplay = document.getElementById('rulesDisplay');
+            const soundBtn = document.getElementById('soundBtn');
+            const currentLetterText = document.getElementById('currentLetterText');
+            const rules = letterRules[letter];
+            
+            if (!rules) {
+                rulesDisplay.innerHTML = `
+                    <div class="rule-title">Буква ${letter}</div>
+                    <p>Правила чтения для этой буквы будут добавлены в ближайшее время.</p>
+                `;
+                soundBtn.style.display = 'none';
+                currentLetterText.textContent = '';
+                return;
+            }
+            
+            const hasLetterAudio = await checkAudioFileExists(rules.letterAudio);
+            
+            soundBtn.innerHTML = `<i class="fas fa-volume-up"></i> Произнести букву ${letter}`;
+            soundBtn.style.display = 'flex';
+            soundBtn.dataset.audio = hasLetterAudio ? rules.letterAudio : '';
+            
+            currentLetterText.textContent = `Буква ${letter} читается как "${rules.name}"`;
+            
+            let rulesHtml = `
+                <div class="rule-title">Буква ${letter} (${rules.name})</div>
+                <p>${rules.type === 'vowel' ? 'Гласная буква' : 'Согласная буква'}. ${rules.sounds.length > 1 ? 'Имеет несколько вариантов чтения:' : 'Читается следующим образом:'}</p>
+            `;
+            
+            const soundAudioChecks = await Promise.all(
+                rules.sounds.map(async (soundRule) => {
+                    const hasAudio = await checkAudioFileExists(soundRule.audio);
+                    return {
+                        ...soundRule,
+                        hasAudio: hasAudio
+                    };
+                })
+            );
+            
+            soundAudioChecks.forEach((soundRule, index) => {
+                rulesHtml += `
+                    <div style="margin-top: ${index > 0 ? '25px' : '15px'};">
+                        <div class="sound-container">
+                            <strong>Звук ${soundRule.sound}</strong>
+                            <button class="sound-btn-small" 
+                                    data-audio="${soundRule.hasAudio ? soundRule.audio : ''}">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <p>${soundRule.rule}</p>
+                        <div class="rule-examples">
+                `;
+                
+                soundRule.examples.forEach(example => {
+                    rulesHtml += `
+                        <div class="example-card">
+                            <div class="example-image-container">
+                                <div class="loading-spinner"></div>
+                            </div>
+                            <div class="example-word">${example.word}</div>
+                            <div class="example-transcription">${example.transcription}</div>
+                            <div class="example-translation">${example.translation}</div>
+                        </div>
+                    `;
+                });
+                
+                rulesHtml += `
+                        </div>
+                    </div>
+                `;
+            });
+            
+            rulesDisplay.innerHTML = rulesHtml;
+            
+            document.querySelectorAll('.sound-btn-small').forEach(btn => {
+                btn.addEventListener('click', async function(e) {
+                    e.stopPropagation();
+                    const audioPath = this.dataset.audio;
+                    
+                    await playCustomAudio(audioPath);
+                });
+            });
+            
+            loadImagesForLetter(letter);
+        }
+        
+        function loadImagesForLetter(letter) {
+            const rules = letterRules[letter];
+            if (!rules) return;
+            
+            rules.sounds.forEach((soundRule, soundIndex) => {
+                soundRule.examples.forEach((example, exampleIndex) => {
+                    setTimeout(() => {
+                        const exampleCards = document.querySelectorAll('.example-card');
+                        const cardIndex = soundIndex * 2 + exampleIndex;
+                        if (exampleCards[cardIndex]) {
+                            const imageContainer = exampleCards[cardIndex].querySelector('.example-image-container');
+                            if (imageContainer) {
+                                const img = new Image();
+                                img.src = example.image;
+                                img.alt = example.word;
+                                img.className = 'example-image';
+                                img.onload = function() {
+                                    imageContainer.innerHTML = '';
+                                    imageContainer.appendChild(img);
+                                };
+                                img.onerror = function() {
+                                    imageContainer.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(45deg, #4d8af0, #8a2be2);color:white;font-weight:bold;font-size:1.2rem;">${example.word}</div>`;
+                                };
+                            }
+                        }
+                    }, 100 * (soundIndex * 2 + exampleIndex));
+                });
+            });
+        }
+        
+        function setupEventListeners() {
+            document.getElementById('soundBtn').addEventListener('click', async function() {
+                const audioPath = this.dataset.audio;
+                
+                await playCustomAudio(audioPath);
+            });
+        }
+    </script>
+</body>
+</html>
